@@ -1,0 +1,5 @@
+# ZAP Scanning Rules
+# Format: <action> <code> <url_pattern>
+# Actions: IGNORE, INFO, WARN, FAIL
+IGNORE 10096 http://localhost:8000
+IGNORE 10021 http://localhost:8000

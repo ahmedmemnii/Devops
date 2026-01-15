@@ -1,0 +1,5 @@
+# Bandit configuration for SAST scanning
+skips: []
+exclude_dirs:
+  - /test
+  - /tests
