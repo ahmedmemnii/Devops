@@ -27,3 +27,9 @@ env/
 venv/
 ENV/
 .DS_Store
+
+# Security scan reports
+bandit-report.json
+zap-report.html
+zap-report.json
+zap.yaml

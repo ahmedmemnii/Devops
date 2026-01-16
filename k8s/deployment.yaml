@@ -23,8 +23,8 @@ spec:
     spec:
       containers:
       - name: api
-        image: devops-rest-api:latest
-        imagePullPolicy: IfNotPresent
+        image: ahmedmemni/devops-rest-api:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8000
           name: http
