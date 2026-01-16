@@ -4,12 +4,10 @@ Includes health check, greeting, metrics, logging, and tracing
 """
 import time
 import uuid
-import logging
 from contextlib import asynccontextmanager
 from typing import Dict, Any
 
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import JSONResponse
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 import structlog
 
@@ -46,9 +44,9 @@ async def add_tracing_and_logging(request: Request, call_next):
     """Add trace_id and structured logging to every request"""
     trace_id = str(uuid.uuid4())
     request.state.trace_id = trace_id
-    
+
     start_time = time.time()
-    
+
     # Log request
     logger.info(
         "request_received",
@@ -57,18 +55,18 @@ async def add_tracing_and_logging(request: Request, call_next):
         path=request.url.path,
         client_ip=request.client.host if request.client else None
     )
-    
+
     # Process request
     response = await call_next(request)
-    
+
     # Calculate duration
     duration = time.time() - start_time
-    
+
     # Update metrics
     app_state["request_count"] += 1
     REQUEST_COUNT.labels(method=request.method, endpoint=request.url.path, status=response.status_code).inc()
     REQUEST_DURATION.labels(method=request.method, endpoint=request.url.path).observe(duration)
-    
+
     # Log response
     logger.info(
         "request_completed",
@@ -78,10 +76,10 @@ async def add_tracing_and_logging(request: Request, call_next):
         status_code=response.status_code,
         duration_seconds=round(duration, 4)
     )
-    
+
     # Add trace_id to response headers
     response.headers["X-Trace-ID"] = trace_id
-    
+
     return response
 
 
